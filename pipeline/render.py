@@ -56,6 +56,7 @@ def render_method(people, meta):
         bot_prs=f"{meta['bot']:,}",
         uncredited_prs=f"{meta['noOwner']:,}",
         ranking_tests=f"{meta['N']:,}",
+        first_day=short_date(meta["first"]),
         people_read=meta["read"],
         people_not_read=meta["engineers"] - meta["read"],
         rows="\n".join(render_table_row(rank, person) for rank, person in enumerate(people, 1)),

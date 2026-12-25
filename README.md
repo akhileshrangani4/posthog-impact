@@ -73,6 +73,7 @@ A new run asks the AI again, so some facts and points can come out slightly diff
 
 - Private repos, incident response, design, support and mentoring are not visible in this data. Use the page to start a conversation, not to review performance.
 - The AI read the projects of 33 engineers out of 178. They rank high overall or on at least one count.
+- "Built on" only covers files created since September 10, plus PRs from this period that another PR names. Building on older code earns its creator nothing here.
 - Work from September has had longer to be built on than work from December.
 - Some review comments are written by an AI agent without saying so. Those still count.
 - Whether something is live comes from the PR text, because real usage is not public.
