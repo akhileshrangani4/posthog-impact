@@ -49,7 +49,7 @@ Read the files in this order:
 | [`pipeline/score.py`](pipeline/score.py) | Picks the shortlist, ranks people and tests the ranking |
 | [`pipeline/render.py`](pipeline/render.py) | Combines the results and `page/` into one HTML file |
 
-The results are in `data/`, and the built page is `site/index.html`. The one-line reasons in [`page/reasons.json`](page/reasons.json) are written by hand. Everything else on the page comes from the data.
+The results are in `data/`, and the built page is `site/index.html`. The one-line reasons in [`page/reasons.json`](page/reasons.json) were written with AI help while building the page, from the results in `data/`. The pipeline does not generate them, so check them again after a new run.
 
 ## Run it
 
