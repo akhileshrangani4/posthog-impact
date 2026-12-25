@@ -1,0 +1,101 @@
+<button class="button close">Close</button>
+<div class="method">
+  <h2>How this is calculated</h2>
+  <p>
+    Three measures, each shown as a share of the highest person's result, then averaged. The sliders change
+    the average. PR count, lines and commits never enter it.
+  </p>
+  <h3>1. Shipped work that matters</h3>
+  <p>
+    AI groups each person's PRs into projects (8 at most) and reports three facts about each: who it reaches,
+    what kind of change it is, and whether it is live. It must quote a PR for every fact, and code checks that
+    the quote is really there. It checks the facts three times in a different order, with the engineer's
+    GitHub username hidden, and the middle answer counts. All three readings agreed on $agreement of facts.
+  </p>
+  <p>The AI does not score anyone. A fixed rule turns the three facts into points, by multiplying them:</p>
+  <ul>
+    <li><b>What it is:</b> a new product 3, a new capability 2, an improvement 1, upkeep 0.5.</li>
+    <li>
+      <b>Who it reaches:</b> most customers or most of engineering 2, some customers 1, one team or unclear
+      0.5.
+    </li>
+    <li><b>Is it live:</b> live 1, behind a flag, partly released or not stated 0.5.</li>
+  </ul>
+  <p>
+    4 points or more is company-wide, 2 to 3 is high impact, and less is smaller. Those steps follow the scale
+    in
+    <a href="https://posthog.com/handbook/people/compensation" target="_blank" rel="noopener"
+      >PostHog's own handbook</a
+    >.
+  </p>
+  <p>
+    Each further project adds 30% less than the one before, so many small projects cannot outweigh a few large
+    ones.
+  </p>
+  <h3>2. Others built on it</h3>
+  <p>
+    The number of different engineers who later added a feature to a file this person created, or whose PR
+    says it builds on theirs. Fixes, tests, generated files, moved files and very large sweeping PRs are left
+    out.
+  </p>
+  <h3>3. Made others' work better</h3>
+  <p>
+    The number of different engineers whose code changed after this person commented on those lines or
+    requested changes. Plain approvals earn nothing. Reviews that say an agent wrote them earn nothing
+    ($agent_reviews left out).
+  </p>
+  <h3>Who gets the credit</h3>
+  <p>
+    $agent_alone_share of PRs say an agent worked on its own, and bots opened $bot_prs. The person who opened
+    the PR gets the credit. For a bot's PR it goes to the engineer assigned to it, or else the one who
+    committed to it. The $uncredited_prs PRs with no PostHog engineer attached count for nobody.
+  </p>
+  <h3>How stable is the ranking?</h3>
+  <p>
+    We re-ranked everyone $ranking_tests times with random weights, different points and two ways of scaling.
+    "Top 5 in 74% of tests" means the person made the top 5 in 74% of those runs.
+  </p>
+  <h3>Did it hold up?</h3>
+  <p>
+    A PR is listed when a revert or fix within 14 days names it as where a problem started. It never changes
+    the ranking.
+  </p>
+  <h3>Known limits</h3>
+  <ul>
+    <li>
+      AI read the projects of $people_read engineers, picked because they rank high overall or on at least one
+      count. The other $people_not_read were counted but not read.
+    </li>
+    <li>Work from September has had longer to be built on than work from December.</li>
+    <li>
+      Many people write review comments with an AI agent. If the comment does not say so, we cannot tell.
+    </li>
+    <li>"Live" relies on what the PR says. Real usage is not public.</li>
+    <li>A few urgent security fixes were merged without a public PR and are not counted.</li>
+  </ul>
+  <h3>Everyone the AI read</h3>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Engineer</th>
+          <th>Company-wide</th>
+          <th>High impact</th>
+          <th>Points</th>
+          <th>Share</th>
+          <th>Built on by</th>
+          <th>Share</th>
+          <th>Helped</th>
+          <th>Share</th>
+          <th>Average</th>
+          <th>PRs</th>
+          <th>Top 5 in tests</th>
+        </tr>
+      </thead>
+      <tbody>
+        $rows
+      </tbody>
+    </table>
+  </div>
+</div>

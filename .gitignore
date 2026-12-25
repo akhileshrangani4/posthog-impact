@@ -1,0 +1,8 @@
+data/*
+!data/shortlist.json
+!data/projects.json
+!data/page.json
+__pycache__/
+.vercel/
+.DS_Store
+.ruff_cache/

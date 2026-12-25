@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PostHog engineering impact</title>
+    <meta name="description" content="The five engineers with the most impact on PostHog, with the pull requests behind every number.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23257de0' d='M1 9h3v6H1zM6 5h3v10H6zM11 1h3v14h-3z'/%3E%3C/svg%3E">
+    <style>$style</style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>Who had the most impact on PostHog?</h1>
+          <p>Impact is what changed for other people because this engineer was here: what they shipped, what others built on, and whose work they improved.</p>
+        </div>
+        <div class="window">$pr_count merged PRs by $engineer_count engineers, $first_day to $last_day, 2026. That is the last 90 days of public work: <a href="https://github.com/PostHog/posthog/issues/150537" target="_blank" rel="noopener">public merges stopped on Dec 9</a> when PostHog moved to a private repo.</div>
+      </header>
+
+      <main>
+        <div class="left">
+          <section class="card" aria-label="Top five engineers">
+            <div class="table-head">
+              <span></span>
+              <span></span>
+              <span id="table-title">Top 5</span>
+              <span>Shipped work, in points</span>
+              <span>Engineers who built on it</span>
+              <span>Engineers they helped</span>
+              <span>Rank by PR count</span>
+            </div>
+            <div id="rows"></div>
+          </section>
+          <section class="card weights" aria-label="Weights">
+            <div class="sliders" id="sliders"></div>
+            <button class="button" id="reset">Equal weights</button>
+          </section>
+          <section class="card others" id="others"></section>
+        </div>
+        <section class="card detail" id="detail" aria-live="polite"></section>
+      </main>
+
+      <footer>
+        <p>Not visible here: private repos, incident response, design, support and mentoring. Use this to start a conversation, not to review performance.</p>
+        <button class="button" id="open-method">How this is calculated</button>
+      </footer>
+    </div>
+
+    <dialog id="method">$method</dialog>
+    <script id="data" type="application/json">$data</script>
+    <script>$script</script>
+  </body>
+</html>
